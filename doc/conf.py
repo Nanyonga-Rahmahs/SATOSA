@@ -3,7 +3,6 @@
 from importlib.metadata import metadata
 import json
 import os
-import tomllib
 from pathlib import Path
 
 import sphinx_book_theme
@@ -38,11 +37,10 @@ extensions = [
     "sphinx_pyscript",
     "sphinx_tippy",
     "sphinx_togglebutton",
-    "sphinxcontrib.bibtex",
     "sphinxcontrib.cairosvgconverter",
     "sphinxext.opengraph",
     "sphinxext.rediraffe",
-] + (["sphinx_js"] if (Path(__file__).parent / ".." / "package.json").exists() else [])
+]
 """This documentation uses several Sphinx extensions.
 
 <inv:autodoc2:std:doc#index>
@@ -66,9 +64,6 @@ extensions = [
 <inv:sphinx-design:std:doc#index>
 : Provide screen-size responsive web components.
 
-[sphinx-js](https://github.com/pyodide/sphinx-js)
-: Generate JavaScript/TypeScript API documentation automatically.
-
 <inv:sphinx-pyscript:std:doc#index>
 : Use PyScript in built documentation.
 
@@ -79,10 +74,6 @@ extensions = [
 : Add collapsable admonitions (notes, warnings, etc.) to built
   documentation.
 
-<inv:sphbibtex:std:doc#index sphinxcontrib-bibtex>
-: Allow BibTeX citations to be inserted into documentation generated
-  by Sphinx via a bibliography directive, along with `cite:p` and
-  `cite:t` roles.
 
 [sphinxcontrib.cairosvgconverter](https://pypi.org/project/sphinxcontrib-svg2pdfconverter/)
 : Convert SVG diagrams to PDF for output formats that do not support
@@ -103,7 +94,6 @@ intersphinx_mapping = {
     "copybutton": ("https://sphinx-copybutton.readthedocs.io/en/latest/", None),
     "myst": ("https://myst-parser.readthedocs.io/en/latest/", None),
     "opengraph": ("https://sphinxext-opengraph.readthedocs.io/en/latest/", None),
-    "pydata-theme": ("https://pydata-sphinx-theme.readthedocs.io/en/latest/", None),
     "pysaml2": ("https://pysaml2.readthedocs.io/en/latest", None),
     "pytest-selenium": ("https://pytest-selenium.readthedocs.io/en/latest/", None),
     "pytest": ("https://docs.pytest.org/en/latest/", None),
@@ -129,14 +119,6 @@ nitpicky = True
 
 suppress_warnings = ["myst.strikethrough"]
 
-locale_dirs = ["_locales"]
-
-templates_path = ["_templates"]
-"""These directories contain documentation templates.
-
-Paths are relative to this file's parent directory.
-
-"""
 
 exclude_patterns = [".*", "Thumbs.db", ".DS_Store"]
 """Ignore these files/folders when sourcing content."""
@@ -158,12 +140,7 @@ autodoc2_render_plugin = "myst"
 autodoc2_sort_names = True
 """When documenting the API, sort by name."""
 
-js_source_path = str((Path(__file__).parent / ".." / "src").absolute())
-"""Search these locations for JavaScript/TypeScript to document."""
 
-js_language = (
-    "typescript" if (Path("js_source_path") / "index.ts").exists() else "javascript"
-)
 """Switch between JSDoc- and TypeDoc-formatted document."""
 
 myst_enable_extensions = [
@@ -197,9 +174,6 @@ myst_enable_checkboxes = True
 myst_footnote_transition = True
 
 myst_heading_anchors = 2
-
-bibtex_bibfiles = ["refs.bib"]
-"""[BibTeX](http://www.bibtex.org/) citations."""
 
 html_theme = "sphinx_book_theme"
 """Use the Sphinx Book Theme template for web content."""
@@ -242,23 +216,16 @@ html_static_path = ["images"]
 html_sidebars = {
     "**": [
         "navbar-logo.html",
-        "versions.html",
         "icon-links.html",
         "search-button-field.html",
         "sbt-sidebar-nav.html",
     ]
 }
 
-try:
-    _versions = json.load(
-        (Path(__file__).parent / ".." / "build" / "versions.json").open()
-    )
-except Exception:
-    _versions = {"latest": ["en"]}
+
 html_context = {
     "current_version": os.environ.get("CURRENT_VERSION", "latest"),
     "current_language": os.environ.get("CURRENT_LANGUAGE", "en"),
-    "versions": _versions,
 }
 
 myst_url_schemes = {

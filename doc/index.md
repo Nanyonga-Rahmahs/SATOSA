@@ -56,45 +56,7 @@ Learn More
 
 ---
 
-## Conventions
 
-:::{admonition} Guidance
-
-Interpret the key words **MUST**, **MUST NOT**, **REQUIRED**,
-**SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**,
-**MAY**, and **OPTIONAL** as described in
-[RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
-
-:::
-
-Authoritative guidance using these key words appear in admonitions
-titled "Guidance", like above.  An explanation of the rationale for
-the rule plus supporting material appears after in separate
-paragraphs, like this.  Usually, each rule falls under its own
-subheading, which facilitates cross-referencing.  Top-level headings
-provide a content summary or a quick reference.
-
-## Scope
-
-% TODO
-
-## Audience
-
-% TODO
-
-## Authoring
-
-This document is written using
-[MyST Markdown](https://myst-parser.readthedocs.io/), a strict
-superset of the
-[CommonMark syntax specification](https://spec.commonmark.org/) that
-adds features focused on scientific and technical documentation
-authoring.  Markdown is specifically designed to be readable across
-multiple devices in a variety of formats without requiring an online
-Internet connection.  Formatting, collaborative editing, and
-publishing follows the same standards and practices described herein.
-
-## Structure
 
 % TODO
 
@@ -102,6 +64,8 @@ publishing follows the same standards and practices described herein.
 :hidden:
 
 intro
+CHANGELOG
+
 
 ```
 
@@ -130,6 +94,5 @@ external_contributions
 :caption: Appendices
 
 apidocs/index
-bibliography
 credits
 ```
