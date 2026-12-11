@@ -56,7 +56,30 @@ Learn More
 
 ---
 
-% TODO
+## What it's for
+- **SAML2<->SAML2** : There are SAML2 service providers for example Box which is not able to handle
+multiple identity providers
+
+- **SAML2<->Social logins** : This setup makes it possible to connect a SAML2 service provider to multiple
+social media identity providers such as Google and Facebook
+
+## What it isn't
+
+Satosa is not an authentication protocol but rather a middleman between different authentication protocols
+
+## Status
+
+| Maintained? | Maintainers | Python | Latest release |
+|---|---|---|---|
+| yes | Ivan Kanakarakis | >=3.11 | v8.6.0 |
+
+## How it fits with other IdentityPython projects
+- **Depends on:** libffi-dev libssl-dev xmlsec1
+- **Used by:** Identity and Access management projects
+
+## Install
+    pip install satosa
+
 
 ```{toctree}
 :hidden:
